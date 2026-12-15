@@ -25,7 +25,7 @@ setup(
     entry_points={
         'console_scripts': [
             'imu_monitor = balance_bot_control.imu_monitor:main',
-            # 'pid_controller = balance_bot_control.pid_controller:main',
+            'pid_controller = balance_bot_control.pid_controller:main',
         ],
     },
 )
