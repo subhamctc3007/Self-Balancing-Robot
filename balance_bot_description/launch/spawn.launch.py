@@ -52,28 +52,9 @@ def generate_launch_description():
         arguments=["joint_state_broadcaster"],
     )
 
-    twist_to_stamped_adapter = Node(
-        package='balance_bot_description',
-        executable='twist_to_stamped',
-        output='screen',
-    )
-
-    teleop = Node(
-        package='teleop_twist_keyboard',
-        executable='teleop_twist_keyboard',
-        name='teleop_twist_keyboard',
-        prefix='xterm -e',  # opens teleop in a separate window
-        output='screen',
-        parameters=[
-            {'stamped': False}
-        ],
-    )
-
     return LaunchDescription([
         urdf_launch,
         spawn,
         controller_manager,
         joint_state_broadcaster,
-        # twist_to_stamped_adapter,
-        # teleop,
     ])
